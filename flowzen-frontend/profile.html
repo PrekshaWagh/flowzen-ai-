@@ -1,0 +1,424 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | Flowzen AI</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f4f6fc;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: #20243a;
+        }
+
+        .profile-page {
+            max-width: 1150px;
+            margin: 35px auto;
+            padding: 0 25px;
+        }
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+            color: #20243a;
+        }
+
+        .page-heading p {
+            color: #777f95;
+            margin: 0;
+        }
+
+        .profile-banner {
+            background: linear-gradient(120deg, #252d65, #6553b8);
+            padding: 30px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            color: white;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 25px rgba(50, 54, 120, 0.15);
+        }
+
+        .avatar {
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            background: #ffffff;
+            color: #5545a5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            font-weight: bold;
+            border: 4px solid rgba(255,255,255,0.4);
+        }
+
+        .profile-banner h2 {
+            margin: 0 0 8px;
+            font-size: 24px;
+        }
+
+        .profile-banner p {
+            margin: 4px 0;
+            color: #e2e3ff;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .profile-card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid #e9eaf2;
+            box-shadow: 0 5px 20px rgba(30, 40, 90, 0.04);
+        }
+
+        .profile-card h3 {
+            font-size: 19px;
+            margin: 0 0 7px;
+        }
+
+        .card-description {
+            color: #858ba0;
+            font-size: 13px;
+            margin-bottom: 23px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #525a72;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #e0e3ed;
+            border-radius: 9px;
+            outline: none;
+            font-size: 14px;
+            background: #fbfcff;
+        }
+
+        .form-group input:focus {
+            border-color: #7160cf;
+            box-shadow: 0 0 0 3px rgba(113,96,207,0.1);
+        }
+
+        .form-group input[readonly] {
+            background: #f1f2f7;
+            color: #777f95;
+        }
+
+        .primary-btn {
+            background: linear-gradient(120deg, #5145b5, #7864d9);
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 14px rgba(81,69,181,0.25);
+        }
+
+        .message {
+            margin-top: 15px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .success {
+            color: #16864a;
+        }
+
+        .error {
+            color: #d13e4b;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #5d50b7;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        @media(max-width: 750px) {
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-banner {
+                padding: 22px;
+            }
+
+            .avatar {
+                width: 65px;
+                height: 65px;
+                font-size: 23px;
+            }
+
+            .profile-page {
+                padding: 0 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="profile-page">
+
+    <a href="dashboard.html" class="back-link">
+        ← Back to Dashboard
+    </a>
+
+    <div class="page-heading">
+        <h1>My Profile</h1>
+        <p>Manage your personal information and account security.</p>
+    </div>
+
+    <div class="profile-banner">
+        <div class="avatar" id="profileAvatar">U</div>
+
+        <div>
+            <h2 id="bannerName">Loading Profile...</h2>
+            <p id="bannerEmail">Please wait</p>
+            <p>✦ Flowzen AI Member</p>
+        </div>
+    </div>
+
+    <div class="profile-grid">
+
+        <!-- Personal Information -->
+        <div class="profile-card">
+
+            <h3>Personal Information</h3>
+            <p class="card-description">
+                Update your account details.
+            </p>
+
+            <form id="profileForm">
+
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="fullName"
+                           placeholder="Enter your full name"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="email" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label>Account Role</label>
+                    <input type="text" id="role" readonly>
+                </div>
+
+                <button type="submit" class="primary-btn">
+                    Save Changes
+                </button>
+
+                <div id="profileMessage" class="message"></div>
+
+            </form>
+        </div>
+
+        <!-- Change Password -->
+        <div class="profile-card">
+
+            <h3>Change Password</h3>
+            <p class="card-description">
+                Keep your account secure with a strong password.
+            </p>
+
+            <form id="passwordForm">
+
+                <div class="form-group">
+                    <label>Current Password</label>
+                    <input type="password" id="oldPassword"
+                           placeholder="Enter current password"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>New Password</label>
+                    <input type="password" id="newPassword"
+                           placeholder="Enter new password"
+                           minlength="8" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Confirm New Password</label>
+                    <input type="password" id="confirmPassword"
+                           placeholder="Confirm new password"
+                           minlength="8" required>
+                </div>
+
+                <button type="submit" class="primary-btn">
+                    Update Password
+                </button>
+
+                <div id="passwordMessage" class="message"></div>
+
+            </form>
+        </div>
+
+    </div>
+</div>
+
+
+<script>
+
+
+    // Generate Profile Initials
+    function updateAvatar(name) {
+        const initials = name
+            .trim()
+            .split(/\s+/)
+            .map(word => word.charAt(0))
+            .slice(0, 2)
+            .join("")
+            .toUpperCase();
+
+        document.getElementById("profileAvatar").textContent = initials;
+    }
+
+    // Load Logged-in User Profile
+    async function loadProfile() {
+
+        const token = localStorage.getItem("token");
+
+        if (!token) {
+            alert("Please login first!");
+            window.location.href = "index.html";
+            return;
+        }
+
+        try {
+            const response = await fetch(
+                "http://localhost:8080/api/users/profile",
+                {
+                    method: "GET",
+                    headers: {
+                        "Authorization": "Bearer " + token
+                    }
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error("Unable to load profile!");
+            }
+
+            const user = await response.json();
+
+            document.getElementById("fullName").value = user.fullName;
+            document.getElementById("email").value = user.email;
+            document.getElementById("role").value = user.role;
+
+            document.getElementById("bannerName").textContent = user.fullName;
+            document.getElementById("bannerEmail").textContent = user.email;
+
+            updateAvatar(user.fullName);
+
+        } catch (error) {
+            console.error("Profile Error:", error);
+            alert("Unable to load profile. Please try again.");
+        }
+    }
+
+    // Update Profile
+    document.getElementById("profileForm").addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const token = localStorage.getItem("token");
+        const fullName = document.getElementById("fullName").value.trim();
+        const message = document.getElementById("profileMessage");
+
+        if (!fullName) {
+            message.textContent = "Full name cannot be empty!";
+            return;
+        }
+
+        try {
+            const response = await fetch(
+                "http://localhost:8080/api/users/profile",
+                {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": "Bearer " + token
+                    },
+                    body: JSON.stringify({
+                        fullName: fullName
+                    })
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.message || "Profile update failed!");
+            }
+
+            document.getElementById("bannerName").textContent = result.fullName;
+            document.getElementById("bannerEmail").textContent = result.email;
+
+            updateAvatar(result.fullName);
+
+            localStorage.setItem("fullName", result.fullName);
+
+            message.textContent = "Profile updated successfully!";
+            message.style.color = "green";
+
+        } catch (error) {
+            console.error("Update Profile Error:", error);
+            message.textContent = error.message;
+            message.style.color = "red";
+        }
+    });
+
+    // Load Profile When Page Opens
+    loadProfile();
+
+</script>
+</body>
+
+</html>

@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flowzen AI - My Notes</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .notes-heading {
+            color: #1d3d75;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .notes-subtitle {
+            color: #8491a5;
+            margin-bottom: 28px;
+        }
+
+        .notes-layout {
+            display: grid;
+            grid-template-columns: 0.9fr 1.4fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .note-form-card,
+        .note-list-card {
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid #e5eaf3;
+            box-shadow: 0 5px 18px rgba(20, 40, 80, 0.06);
+            min-width: 0;
+        }
+
+        .note-form-card h3,
+        .note-list-card h3 {
+            color: #1d3d75;
+            font-size: 20px;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        .note-form-card label {
+            display: block;
+            color: #344563;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .note-form-card input,
+        .note-form-card textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #dce3ef;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            font-size: 14px;
+            font-family: inherit;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        .note-form-card input:focus,
+        .note-form-card textarea:focus {
+            border-color: #4b6ee5;
+            box-shadow: 0 0 0 3px rgba(75, 110, 229, 0.10);
+        }
+
+        .note-form-card textarea {
+            resize: vertical;
+            min-height: 130px;
+        }
+
+        .note-form-card button {
+            width: 100%;
+            padding: 13px;
+            background: #1d3d75;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .note-form-card button:hover {
+            background: #3159a0;
+            transform: translateY(-2px);
+        }
+
+        .note-list-subtitle {
+            color: #8491a5;
+            font-size: 13px;
+        }
+
+        @media (max-width: 850px) {
+            .notes-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .notes-heading {
+                font-size: 24px;
+            }
+
+            .note-form-card,
+            .note-list-card {
+                padding: 18px;
+            }
+        }
+
+        /* INDIVIDUAL NOTES CARDS */
+
+        .note-item-card {
+            background: #ffffff;
+            border: 1px solid #e5eaf3;
+            border-left: 5px solid #4b6ee5;
+            border-radius: 13px;
+            padding: 20px;
+            margin-top: 16px;
+            box-shadow: 0 4px 14px rgba(20, 40, 80, 0.06);
+            transition: all 0.3s ease;
+        }
+
+        .note-item-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 24px rgba(20, 40, 80, 0.12);
+        }
+
+        .note-card-title {
+            color: #1d3d75;
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0 0 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .note-card-content {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 18px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .note-item-card button {
+            padding: 9px 18px;
+            border: 0;
+            border-radius: 7px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: 0.3s;
+        }
+
+        .note-item-card button:first-of-type {
+            background: #e8efff;
+            color: #1d3d75;
+        }
+
+        .note-item-card button:first-of-type:hover {
+            background: #1d3d75;
+            color: white;
+        }
+
+        .note-item-card button:last-of-type {
+            background: #feecec;
+            color: #dc3545;
+        }
+
+        .note-item-card button:last-of-type:hover {
+            background: #dc3545;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <header class="dashboard-header">
+        <h1>Flowzen AI</h1>
+        <a href="dashboard.html">Back to Dashboard</a>
+    </header>
+
+    <main class="dashboard-content">
+
+        <h2 class="notes-heading">📝 My Notes</h2>
+        <p class="notes-subtitle">Create and manage your personal notes.</p>
+
+        <div class="notes-layout">
+
+            <div class="note-form-card">
+                <h3>✍️ Create New Note</h3>
+
+                <form id="noteForm">
+
+                    <label>Note Title</label>
+                    <input type="text" id="noteTitle"
+                           placeholder="Enter note title" required>
+
+                    <label>Note Content</label>
+                    <textarea id="noteContent" rows="5"
+                              placeholder="Write your note here..."
+                              required></textarea>
+
+                    <button type="submit">Save Note</button>
+
+                </form>
+            </div>
+
+            <div class="note-list-card">
+
+                <h3>📚 My Notes List</h3>
+                <span class="note-list-subtitle">Your saved notes in one place</span>
+
+                <div id="noteList">
+                    <p>Loading notes...</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

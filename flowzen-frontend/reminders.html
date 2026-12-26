@@ -1,0 +1,332 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flowzen AI - Reminders</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .reminders-heading {
+            color: #1d3d75;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .reminders-subtitle {
+            color: #77849a;
+            margin-top: 0;
+        }
+
+        .reminders-layout {
+            display: grid;
+            grid-template-columns: 350px minmax(0, 1fr);
+            gap: 25px;
+            margin-top: 25px;
+            align-items: start;
+        }
+
+        .reminder-form-card,
+        .reminder-list-card {
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(20, 40, 80, 0.07);
+            border: 1px solid #e8edf5;
+            transition: 0.3s ease;
+        }
+
+        .reminder-form-card:hover,
+        .reminder-list-card:hover {
+            box-shadow: 0 10px 28px rgba(20, 40, 80, 0.10);
+        }
+
+        .reminder-form-card h3,
+        .reminder-list-card h3 {
+            color: #1d3d75;
+            margin-top: 0;
+            margin-bottom: 22px;
+        }
+
+        #reminderForm {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        #reminderForm label {
+            color: #344563;
+            font-weight: 600;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        #reminderForm input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #dce3ef;
+            border-radius: 9px;
+            background: #f9fbff;
+            font-size: 14px;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        #reminderForm input:focus {
+            border-color: #4b6ee5;
+            box-shadow: 0 0 0 3px rgba(75, 110, 229, 0.10);
+        }
+
+        #reminderForm button {
+            margin-top: 15px;
+            padding: 13px;
+            background: #1d3d75;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #reminderForm button:hover {
+            background: #3159a0;
+            transform: translateY(-2px);
+        }
+
+        .reminder-list-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .reminder-list-subtitle {
+            color: #8491a5;
+            font-size: 13px;
+        }
+
+        #reminderList {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        @media (max-width: 900px) {
+            .reminders-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .reminder-form-card,
+            .reminder-list-card {
+                padding: 18px;
+            }
+
+            .reminder-list-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+
+        /* PROFESSIONAL REMINDER CARDS */
+
+        .reminder-item-card {
+            background: #ffffff;
+            border: 1px solid #e5eaf3;
+            border-left: 5px solid #4b6ee5;
+            border-radius: 13px;
+            padding: 20px;
+            box-shadow: 0 4px 14px rgba(20, 40, 80, 0.06);
+            transition: all 0.3s ease;
+        }
+
+        .reminder-item-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 24px rgba(20, 40, 80, 0.12);
+        }
+
+        .reminder-item-card h3 {
+            color: #1d3d75;
+            font-size: 18px;
+            margin: 0 0 12px;
+        }
+
+        .reminder-item-card p {
+            color: #64748b;
+            font-size: 14px;
+            margin: 10px 0;
+            line-height: 1.5;
+        }
+
+        /* STATUS BADGES */
+
+        .reminder-status-badge {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            margin: 8px 0;
+        }
+
+        .reminder-status-badge.pending {
+            background: #fff4d6;
+            color: #a66b00;
+        }
+
+        .reminder-status-badge.completed {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        /* EDIT AND DELETE BUTTONS */
+
+        .reminder-item-card button {
+            padding: 9px 18px;
+            border: none;
+            border-radius: 7px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 12px;
+            margin-right: 8px;
+            transition: 0.3s;
+        }
+
+        .reminder-item-card button:first-of-type {
+            background: #e8efff;
+            color: #1d3d75;
+        }
+
+        .reminder-item-card button:first-of-type:hover {
+            background: #1d3d75;
+            color: white;
+        }
+
+        .reminder-item-card button:last-of-type {
+            background: #feecec;
+            color: #dc3545;
+        }
+
+        .reminder-item-card button:last-of-type:hover {
+            background: #dc3545;
+            color: white;
+        }
+
+        .reminder-date-time {
+            display: inline-block;
+            background: #eef3ff;
+            color: #3159a0 !important;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 13px !important;
+        }
+
+        /* REMINDER PAGE FINAL POLISH */
+
+        .reminder-list-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        #reminderList > p {
+            color: #8491a5;
+            text-align: center;
+            padding: 25px 10px;
+        }
+
+        .reminder-form-card,
+        .reminder-list-card {
+            min-width: 0;
+        }
+
+        @media (max-width: 576px) {
+            .reminders-heading {
+                font-size: 24px;
+            }
+
+            .reminder-item-card {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <header class="dashboard-header">
+        <h1>Flowzen AI</h1>
+        <a href="dashboard.html">← Back to Dashboard</a>
+    </header>
+
+    <main class="dashboard-content">
+
+        <h2 class="reminders-heading">My Reminders</h2>
+        <p class="reminders-subtitle">
+            Stay organized and never miss your important activities.
+        </p>
+
+        <div class="reminders-layout">
+
+            <!-- CREATE REMINDER -->
+            <section class="reminder-form-card">
+
+                <h3>＋ Create New Reminder</h3>
+
+                <form id="reminderForm">
+
+                    <label for="reminderTitle">Reminder Title</label>
+                    <input type="text" id="reminderTitle"
+                           placeholder="Enter reminder title" required>
+
+                    <label for="reminderDescription">Description</label>
+                    <input type="text" id="reminderDescription"
+                           placeholder="Enter description">
+
+                    <label for="reminderDate">Reminder Date</label>
+                    <input type="date" id="reminderDate" required>
+
+                    <label for="reminderTime">Reminder Time</label>
+                    <input type="time" id="reminderTime" required>
+
+                    <button type="submit">＋ Add Reminder</button>
+
+                </form>
+
+            </section>
+
+            <!-- REMINDERS LIST -->
+            <section class="reminder-list-card">
+
+                <div class="reminder-list-header">
+                    <h3>🔔 My Reminders List</h3>
+                    <span class="reminder-list-subtitle">
+                        Keep track of your schedule
+                    </span>
+                </div>
+
+                <div id="reminderList">
+                    <p>Loading reminders...</p>
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
